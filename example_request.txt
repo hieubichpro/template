@@ -1,0 +1,32 @@
+POST /api/v1/products HTTP/1.1
+Host: 192.168.1.96:8888
+User-Agent: CppNativeAgent/1.0
+Content-Type: application/json
+Content-Length: 167
+Connection: keep-alive
+
+{"beat":"aabbccddkkuKQK009T","init":{"hostname":"kali","username":"kali","domain":"","internal_ip":"192.168.1.96","process":"a.out","pid":39966,"sleep":5,"jitter":10}}
+{"beat":"aabbccdd2e35dbf951","init":{"domain":"","hostname":"kali","internal_ip":"192.168.1.96","jitter":10,"pid":44769,"process":"lamperl.pl","sleep":5,"username":"kali"}}
+{"beat":"aabbccddoEDRQPSdT2","init":{"hostname":"kali","internal_ip":"192.168.1.96","jitter":10,"process":45580,"sleep":3,"username":"kali"}}
+
+
+POST /api/v1/products HTTP/1.1
+Host: 192.168.1.96:8888
+User-Agent: CppNativeAgent/1.0
+Content-Type: application/json
+Content-Length: 161
+Connection: keep-alive
+
+{"beat":"aabbccddoSafxOZ7lW","init":"{\"hostname\":\"kali\",\"internal_ip\":\"192.168.1.96\",\"jitter\":10,\"process\":40714,\"sleep\":5,\"username\":\"kali\"}"}
+
+{"tasks":[{"args":"-la","command":"run","executable":"ls","task_id":"a8400cef"}]}
+
+
+{"beat":"aabbccdd4GAmWkjyMo","results":{"command":"pwd","path":"/home/kali"}}
+
+[DEBUG] Body: {"beat":"aabbccddad7c3b3751","results":[{"output":"{\"command\":\"pwd\",\"path\":\"/home/kali\"}","task_id":"5f338f6d"}]}
+{"beat":"aabbccddKvtsIy0Pbj",              "results":[{"output":{"command":"pwd","path":"/home/kali"},"task_id":"c468ff17"}]}
+
+
+{"beat":"aabbccdd5ddSIniX36","results":"{\"args\":\"-l\",\"command\":\"run\",\"executable\":\"ls\",\"exit_code\":0,\"stdout\":\"total 776\\n-rw-rw-r--  1 kali kali   5751 Jul  7 22:01 alo.pl\\n-rwxrwxr-x  1 kali kali 689160 Jul  7 22:46 a.out\\n-rw-rw-r--  1 kali kali  12051 Jul  7 21:25 backup.cpp\\ndrwxr-xr-x  2 kali kali   4096 Jun 15 00:06 Desktop\\ndrwxr-xr-x  2 kali kali   4096 Jun 15 00:06 Documents\\ndrwxr-xr-x  3 kali kali   4096 Jul  4 21:55 Downloads\\ndrwxrwxr-x  4 kali kali   4096 Jun 15 22:04 go\\ndrwxrwxr-x 15 kali kali   4096 Jul  5 05:27 hack\\ndrwxrwxr-x  3 kali kali   4096 Jun 25 05:32 home\\n-rw-rw-r--  1 kali kali   5754 Jul  7 22:12 lamperl.pl\\n-rw-rw-r--  1 kali kali  11225 Jul  7 22:46 main.cpp\\ndrwxr-xr-x  2 kali kali   4096 Jun 15 00:06 Music\\ndrwxr-xr-x  2 kali kali   4096 Jun 15 00:06 Pictures\\ndrwxrwxr-x  3 kali kali   4096 Jun 15 22:38 proj\\ndrwxr-xr-x  2 kali kali   4096 Jun 15 00:06 Public\\ndrwxr-xr-x  2 kali kali   4096 Jun 15 00:06 Templates\\n-rw-rw-r--  1 kali kali   7807 Jul  7 08:34 test.c\\n-rw-rw-r--  1 kali kali   4010 Jul  6 02:49 test.pl\\ndrwxr-xr-x  2 kali kali   4096 Jun 15 00:06 Videos\\n\"}"}
+{"beat":"aabbccdd62c9f08051","results":[{"output":"{\"args\":\"-l\",\"command\":\"run\",\"executable\":\"ls\",\"exit_code\":0,\"stdout\":\"total 776\\n-rw-rw-r--  1 kali kali   5751 Jul  7 22:01 alo.pl\\n-rwxrwxr-x  1 kali kali 689160 Jul  7 22:46 a.out\\n-rw-rw-r--  1 kali kali  12051 Jul  7 21:25 backup.cpp\\ndrwxr-xr-x  2 kali kali   4096 Jun 15 00:06 Desktop\\ndrwxr-xr-x  2 kali kali   4096 Jun 15 00:06 Documents\\ndrwxr-xr-x  3 kali kali   4096 Jul  4 21:55 Downloads\\ndrwxrwxr-x  4 kali kali   4096 Jun 15 22:04 go\\ndrwxrwxr-x 15 kali kali   4096 Jul  5 05:27 hack\\ndrwxrwxr-x  3 kali kali   4096 Jun 25 05:32 home\\n-rw-rw-r--  1 kali kali   5754 Jul  7 22:12 lamperl.pl\\n-rw-rw-r--  1 kali kali  11225 Jul  7 22:46 main.cpp\\ndrwxr-xr-x  2 kali kali   4096 Jun 15 00:06 Music\\ndrwxr-xr-x  2 kali kali   4096 Jun 15 00:06 Pictures\\ndrwxrwxr-x  3 kali kali   4096 Jun 15 22:38 proj\\ndrwxr-xr-x  2 kali kali   4096 Jun 15 00:06 Public\\ndrwxr-xr-x  2 kali kali   4096 Jun 15 00:06 Templates\\n-rw-rw-r--  1 kali kali   7807 Jul  7 08:34 test.c\\n-rw-rw-r--  1 kali kali   4010 Jul  6 02:49 test.pl\\ndrwxr-xr-x  2 kali kali   4096 Jun 15 00:06 Videos\\n\"}","task_id":"1cd3b10a"}]}

@@ -1,0 +1,7 @@
+extender_type: "listener"
+extender_file: "app.so"
+ax_file: "ax_config.axs"
+
+listener_name: "CustomHTTP"
+listener_type: "external"
+protocol: "http"
