@@ -37,12 +37,17 @@ function RegisterCommands(listenerType)
     cmd_run.addArgString("executable", true, "Command or executable to run");
     cmd_run.addArgString("args", false, "Command arguments");
 
+    let _cmd_execute_bof = ax.create_command("bof", "Execute Beacon Object File", "execute bof /home/user/whoami.o", "Task: execute BOF");
+    _cmd_execute_bof.addArgFile("bof", true, "Path to object file");
+    _cmd_execute_bof.addArgString("param_data", false);
+    let cmd_execute = ax.create_command("execute", "Execute [bof] in the current process's memory");
+    cmd_execute.addSubCommands([_cmd_execute_bof])
 
 
     if(listenerType == "CustomHTTP") {
-        let commands_external = ax.create_commands_group("Lamperl", [cmd_pwd, cmd_cd, cmd_run, cmd_terminate, cmd_cp, cmd_upload, cmd_screenshot, cmd_revshell, cmd_persis, cmd_persis_winlogon, cmd_download]);
+        let commands_external = ax.create_commands_group("custom", [cmd_pwd, cmd_cd, cmd_run, cmd_terminate, cmd_cp, cmd_upload, cmd_screenshot, cmd_revshell, cmd_persis, cmd_persis_winlogon, cmd_download, cmd_execute]);
 
-        return { commands_linux: commands_external }
+        return { commands_windows: commands_external }
     }
     return ax.create_commands_group("none",[]);
 }
