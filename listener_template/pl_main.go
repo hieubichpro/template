@@ -156,6 +156,8 @@ func (p *PluginListener) Create(name string, config string, customData []byte) (
 		Active: false,
 	}
 	listener = &Listener{httpHandler: http}
+	http.InitProfile()
+
 	// err = listener.Start()
 	// if err != nil {
 	// 	return listener, listenerData, nil, err
@@ -166,6 +168,7 @@ func (p *PluginListener) Create(name string, config string, customData []byte) (
 		BindPort:  fmt.Sprintf("%d", conf.PortBind),
 		AgentAddr: conf.CallbackAddress,
 		Status:    "Listen",
+		RegName:   conf.MalleableProfile,
 	}
 
 	// Save config to customData

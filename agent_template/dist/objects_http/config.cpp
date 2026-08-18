@@ -18,3 +18,14 @@ std::string getWatermark()
 {
     return AGENT_WATERMARK;
 }
+
+std::string getEncryptKey()
+{
+    return ENCRYPT_KEY;
+}
+std::string getProfile()
+{
+    return M_PROFILE;
+}
+
+//

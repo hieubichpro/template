@@ -24,12 +24,29 @@ function ListenerUI(mode_create)
     let textApiPath = form.create_textline();
     textApiPath.setPlaceholder("/api/v2/query");
 
+    // MALLEABLE PROFILE
+    let labelProfile = form.create_label("Malleable Profile:");
+    let profileSelector = form.create_selector_file();
+    profileSelector.setPlaceholder("Select a .profile file");
+    profileSelector.setEnabled(mode_create);
+
+
+    let labelEncryptKey = form.create_label("Encryption key:");
+    let textlineEncryptKey = form.create_textline(ax.random_string(32, "hex"));
+    textlineEncryptKey.setEnabled(mode_create);
+    let buttonEncryptKey = form.create_button("Generate");
+    buttonEncryptKey.setEnabled(mode_create);
+
+    form.connect(buttonEncryptKey, "clicked", function() { textlineEncryptKey.setText( ax.random_string(32, "hex") ); });
+
     // Build container
     let container = form.create_container();
     container.put("host_bind", comboHostBind);
     container.put("port_bind", spinPortBind);
     container.put("callback_address", textCallback);
     container.put("api_path", textApiPath);
+    container.put("malleable_profile", profileSelector);
+    container.put("encrypt_key", textlineEncryptKey);
 
     // Add layout and spacers
     let layout = form.create_gridlayout();
@@ -48,6 +65,13 @@ function ListenerUI(mode_create)
 
     layout.addWidget(labelApiPath, 5, 0, 1, 2);
     layout.addWidget(textApiPath, 6, 0, 1, 2);
+
+    layout.addWidget(labelProfile, 7, 0, 1, 2);
+    layout.addWidget(profileSelector, 8, 0, 1, 2);
+
+    layout.addWidget(labelEncryptKey,    9, 0, 1, 1);
+    layout.addWidget(textlineEncryptKey, 9, 1, 1, 1);
+    layout.addWidget(buttonEncryptKey,   9, 2, 1, 1);
 
     layout.addWidget(spacer2, 7, 0, 1, 2);
 

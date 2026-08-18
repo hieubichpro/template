@@ -340,12 +340,22 @@ func (p *PluginAgent) GenerateProfiles(profile adaptix.BuildProfile) ([][]byte, 
 		if !ok {
 			return nil, errors.New("api_path not found in listener map")
 		}
+		encKey, ok := listenerMap["encrypt_key"].(string)
+		if !ok {
+			return nil, errors.New("enc key not found in listener map")
+		}
+		mprofile, ok := listenerMap["malleable_profile"].(string)
+		if !ok {
+			return nil, errors.New("mall profile not found in listener map")
+		}
 
 		// Agent generates its own ID at runtime - no need to include in profile
 		profileData := map[string]string{
-			"callback_addr": callbackAddr,
-			"api_path":      apiPath,
-			"format":        format,
+			"callback_addr":     callbackAddr,
+			"api_path":          apiPath,
+			"format":            format,
+			"encrypt_key":       encKey,
+			"malleable_profile": mprofile,
 		}
 
 		data, err := json.Marshal(profileData)
@@ -361,7 +371,7 @@ func (p *PluginAgent) GenerateProfiles(profile adaptix.BuildProfile) ([][]byte, 
 var (
 	CFlags = "-c -fno-builtin -fno-unwind-tables -fno-strict-aliasing -fno-ident -fno-stack-protector -fno-exceptions -fno-asynchronous-unwind-tables -fno-strict-overflow -fno-delete-null-pointer-checks -fpermissive -w -masm=intel -fPIC"
 	// LFlags = "-Os -s -Wl,-s,--gc-sections -static-libgcc -lpsapi -lws2_32 -lgdi32 -lgdiplus -lole32"
-	LFlags = "-Os -s -static -static-libgcc -static-libstdc++ -lpsapi -lws2_32"
+	LFlags = "-Os -s -static -static-libgcc -static-libstdc++ -lpsapi -lws2_32 -lwinhttp"
 )
 
 func (p *PluginAgent) BuildPayload(profile adaptix.BuildProfile, agentProfiles [][]byte) ([]byte, string, error) { // tao payload
@@ -386,7 +396,17 @@ func (p *PluginAgent) BuildPayload(profile adaptix.BuildProfile, agentProfiles [
 	callbackAddr = profileAgent["callback_addr"].(string)
 	apiPath := profileAgent["api_path"].(string)
 	format := profileAgent["format"].(string)
+	encryptKey := profileAgent["encrypt_key"].(string)
+	mprofile := profileAgent["malleable_profile"].(string)
+	// fmt.Println("[DEBUG1] " + mprofile + "\n")
+	// mprofileContent, err := os.ReadFile(mprofile)
+	fmt.Printf("[DEBUG2] %d\n", len(mprofile))
+	// mprofileEncode := base64.StdEncoding.EncodeToString(mprofileContent)
 
+	// if err != nil {
+	// 	return nil, "", fmt.Errorf("invalid mall profile path: %v", err)
+
+	// }
 	// Parse callback address
 	host, port, err := net.SplitHostPort(strings.TrimPrefix(strings.TrimPrefix(callbackAddr, "http://"), "https://"))
 	if err != nil {
@@ -403,7 +423,7 @@ func (p *PluginAgent) BuildPayload(profile adaptix.BuildProfile, agentProfiles [
 	// agentContentBytes, err := os.ReadFile(currentDir + "/src_lamperl/lamperl.pl")
 	Compiler := "x86_64-w64-mingw32-g++"
 	ObjectDir := "objects_http"
-	cmdConfig := fmt.Sprintf("%s %s %s/config.cpp -DCALLBACK_HOST='\"%s\"' -DCALLBACK_PORT='\"%s\"' -DCALLBACK_PATH='\"%s\"' -DAGENT_WATERMARK='\"%s\"' -o %s/config.o", Compiler, cFlags, ObjectDir, host, port, apiPath, AgentWatermark, tempDir)
+	cmdConfig := fmt.Sprintf("%s %s %s/config.cpp -DCALLBACK_HOST='\"%s\"' -DCALLBACK_PORT='\"%s\"' -DCALLBACK_PATH='\"%s\"' -DAGENT_WATERMARK='\"%s\"' -DENCRYPT_KEY='\"%s\"' -DM_PROFILE='\"%s\"' -o %s/config.o", Compiler, cFlags, ObjectDir, host, port, apiPath, AgentWatermark, encryptKey, mprofile, tempDir)
 	_ = Ts.TsAgentBuildLog(profile.BuilderId, adaptix.BUILD_LOG_INFO, "Compiling configuration...")
 
 	var buildArgsConfig []string
@@ -428,6 +448,9 @@ func (p *PluginAgent) BuildPayload(profile adaptix.BuildProfile, agentProfiles [
 		buildArgs = append(buildArgs, ObjectDir+"/download.x64.o")
 		buildArgs = append(buildArgs, ObjectDir+"/BeaconPacker.x64.o")
 		buildArgs = append(buildArgs, ObjectDir+"/BofLoader.x64.o")
+		buildArgs = append(buildArgs, ObjectDir+"/openmalleable.x64.o")
+		buildArgs = append(buildArgs, ObjectDir+"/malleable_callbacks.x64.o")
+		buildArgs = append(buildArgs, ObjectDir+"/malleable_http_win.x64.o")
 		buildArgs = append(buildArgs, tempDir+"/config.o")
 
 		buildArgs = append(buildArgs, "-o", buildPath)
@@ -444,6 +467,9 @@ func (p *PluginAgent) BuildPayload(profile adaptix.BuildProfile, agentProfiles [
 		buildArgs = append(buildArgs, ObjectDir+"/download.x64.o")
 		buildArgs = append(buildArgs, ObjectDir+"/BeaconPacker.x64.o")
 		buildArgs = append(buildArgs, ObjectDir+"/BofLoader.x64.o")
+		buildArgs = append(buildArgs, ObjectDir+"/openmalleable.x64.o")
+		buildArgs = append(buildArgs, ObjectDir+"/malleable_callbacks.x64.o")
+		buildArgs = append(buildArgs, ObjectDir+"/malleable_http_win.x64.o")
 		buildArgs = append(buildArgs, tempDir+"/config.o")
 		buildArgs = append(buildArgs, "-o", buildPath)
 		buildArgs = append(buildArgs, strings.Fields(lFlags)...)
@@ -521,8 +547,8 @@ func (p *PluginAgent) CreateAgent(beat []byte) (adaptix.AgentData, adaptix.Exten
 	agentData.Pid = fmt.Sprintf("%d", getInt(initData, "pid"))
 	agentData.Sleep = uint(getInt(initData, "sleep"))
 	agentData.Jitter = uint(getInt(initData, "jitter"))
-	agentData.SessionKey = []byte(getString(initData, "enc_key"))
-	// fmt.Printf("Hihi Session Key: %s\n", agentData.SessionKey)
+	agentData.SessionKey = []byte(getString(initData, "session_key"))
+	fmt.Printf("Hihi Session Key: %s\n", agentData.SessionKey)
 	agentData.Os = adaptix.OS_WINDOWS
 	agentData.Arch = "x64"
 
