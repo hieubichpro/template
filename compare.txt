@@ -1,9 +1,0 @@
-
-
-[LISTENER] Method: POST, Content-Type: application/json
-[PARSE] Raw body (192 bytes): p+UIwXlXhpxp7AxIXVNyDGGqdzgC36V9ZjFXw2ayzQa9vNWDzY7kBOeb25hE6jN8PQ1/rJ3Q88OdFU7pj4XYrtRzgqoPdaXF2V2NllRL/eHgzw0rgEGnQ+uTOF7FZGV+aOUmCtTYwhUtnbbQrlfrPLRhRxZrQ8a/eOlRdTQYkbiLuL90b5m/qdWwQcQAvA==
-After RC4Crypt {"beat":"4a5caa1b0cda2123d9","results":[{"output":"{\"command\":\"pwd\",\"path\":\"C:\\\\Users\\\\Admin\\\\Desktop\"}","task_id":"a7e403a4"}]}
-[PARSE] Beat from JSON: 4a5caa1b0cda2123d9 (len=18)
-[PARSE] Received 1 results from agent
-[PARSE] Results: [map[output:{"command":"pwd","path":"C:\\Users\\Admin\\Desktop"} task_id:a7e403a4]]
-[LISTENER] Parsed - AgentType: 4a5caa1b, AgentID: 0cda2123d9, Beat len: 0, Body len: 102
